@@ -1,0 +1,614 @@
+/* Reset dasar browser agar tidak ada margin bawaan */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* ================= DESAIN HEADER / NAVBAR ================= */
+.navbar {
+  background-color: #c2e2b7; /* Warna hijau muda sesuai screenshot */
+  display: flex;
+  justify-content: space-between; /* Memisah logo di kiri, menu di kanan */
+  align-items: center;
+  padding: 15px 5%;
+  position: sticky; /* Membuat navbar tetap di atas saat di-scroll */
+  top: 0;
+  z-index: 1000;
+  position: relative;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  height: 40px; /* Atur tinggi logo */
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: bold;
+  color: #000000;
+  letter-spacing: 1px;
+}
+
+.green-text {
+  color: #10b981; /* Warna hijau untuk tulisan STYLE */
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px; /* Jarak antar menu */
+}
+
+.nav-item {
+  text-decoration: none;
+  color: #333333; /* Warna hitam/abu biasa */
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+/* Desain khusus saat menu berstatus AKTIF atau ketika di-HOVER */
+.nav-links .nav-item.active,
+.nav-links .nav-item:hover {
+  color: #059669 !important; /* Warna hijau tua sesuai desainmu */
+  font-weight: bold;
+}
+
+.account-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* ================= RESPONSIVE NAVBAR (MOBILE) ================= */
+
+/* Tombol hamburger disembunyikan secara default di laptop/desktop */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333333;
+  padding: 5px;
+}
+
+.hamburger-icon {
+  width: 30px;
+  height: 30px;
+}
+
+/* Aturan khusus ketika web dibuka di layar HP/Tablet (Lebar maks 768px) */
+@media (max-width: 768px) {
+  /* Munculkan tombol hamburger di pojok kanan navbar */
+  .hamburger {
+    display: block;
+  }
+
+  /* Rombak menu berjejer samping menjadi menu laci kebawah */
+  .nav-links {
+    display: none; /* Sembunyikan menu bawaan terlebih dahulu */
+    flex-direction: column;
+    align-items: center;
+    position: absolute;
+    top: 100%; /* Pas di bawah batas bawah navbar */
+    left: 0;
+    width: 100%;
+    background-color: #c2e2b7; /* Menyamakan warna hijau muda navbarmu */
+    padding: 20px 0;
+    gap: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    z-index: 999;
+  }
+
+  /* Ketika tombol hamburger diklik, JS memicu kelas 'show', menu digelar */
+  .nav-links.show {
+    display: flex !important; /* Memaksa laci menu turun saat berstatus .show */
+  }
+
+  /* Membuat item menu memenuhi lebar laci mobile agar mudah diklik jari */
+  .nav-item {
+    width: 100%;
+    text-align: center;
+    padding: 5px 0;
+  }
+
+  .account-menu {
+    justify-content: center; /* Mengaktifkan icon user di tengah di mode HP */
+  }
+}
+
+/* ================= DESAIN HERO SECTION (TENGAH) ================= */
+.hero {
+  /* Memakai linear-gradient transparan di atas gambar agar teks lebih terbaca */
+  background: linear-gradient(
+      rgba(255, 255, 255, 0.7),
+      rgba(255, 255, 255, 0.7)
+    ),
+    url("assets/hero-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: calc(100vh - 70px); /* Memenuhi layar dikurangi tinggi navbar */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.hero-title {
+  font-size: 48px;
+  font-weight: bold;
+  color: #111111;
+  line-height: 1.2;
+  letter-spacing: 2px;
+}
+
+.green-highlight {
+  color: #10b981;
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  color: #444444;
+  margin-top: 20px;
+  margin-bottom: 30px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Tombol Mulai Cari Style */
+.btn-search {
+  display: inline-block;
+  background: linear-gradient(to right, #10b981, #059669);
+  color: white;
+  padding: 14px 40px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-search:hover {
+  transform: translateY(-3px); /* Efek melayang sedikit saat di-hover */
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+}
+
+/* ================= DESAIN FOOTER ================= */
+.footer {
+  background-color: #333333;
+  color: #ffffff;
+  text-align: center;
+  padding: 15px;
+  font-size: 14px;
+}
+
+/* ================= PENGATURAN HALAMAN KATALOG UTAMA ================= */
+.main-katalog {
+  padding: 40px 5%;
+  background-color: #f9fbf7; /* Warna latar belakang putih tulang agak kehijauan */
+}
+
+/* Navigasi Lokal (Anchor link) */
+.katalog-nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+.btn-subnav {
+  text-decoration: none;
+  background-color: #ffffff;
+  color: #059669;
+  border: 2px solid #059669;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-subnav:hover {
+  background-color: #059669;
+  color: white;
+}
+
+.separator {
+  border: 0;
+  height: 1px;
+  background: #cbd5e1;
+  margin: 40px 0;
+}
+
+/* Judul Seksi Katalog */
+.section-katalog {
+  margin-bottom: 60px;
+  scroll-margin-top: 90px; /* Jarak scroll agar tidak tertutup navbar yang sticky */
+}
+
+.section-title {
+  font-size: 28px;
+  color: #111;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: #666;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Layout Grid Otomatis */
+.grid-katalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* Desain Kartu Katalog (Card) */
+.card-katalog {
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  transition: 0.3s ease;
+}
+
+.card-katalog:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Preview Warna Static */
+.color-preview {
+  height: 120px;
+  width: 100%;
+}
+
+/* Preview Gambar Baju Static (DIKUNCI AGAR TIDAK GEPENG/STRETCHED) */
+.image-preview {
+  height: 220px; /* Ditinggikan sedikit agar lebih pas proporsinya */
+  background-color: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.katalog-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* KUNCI UTAMA: Gambar utuh proporsional tanpa terdistorsi */
+  padding: 10px; /* Memberi jarak napas */
+  transition: transform 0.3s;
+}
+
+.card-katalog:hover .katalog-img {
+  transform: scale(1.05); /* Efek membesar halus saat kartu disorot */
+}
+
+.card-body {
+  padding: 20px;
+  flex-grow: 1;
+}
+
+.card-body h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #1e293b;
+}
+
+.label-palette {
+  font-size: 14px;
+  font-weight: bold;
+  color: #64748b;
+  margin-bottom: 5px;
+}
+
+/* Badges untuk warna palet */
+.palette-badges {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.badge {
+  padding: 5px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid #cbd5e1;
+}
+
+/* List Kombinasi Baju */
+.combo-list {
+  margin-left: 20px;
+  margin-bottom: 15px;
+  color: #334155;
+  font-size: 15px;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* ================= DESAIN INTERACTIVE STYLE FILTER (BARU!) ================= */
+.section-filter {
+  background-color: #f1f5f9;
+  border-radius: 16px;
+  padding: 30px;
+  margin: 30px 0;
+  border: 1px dashed #c2e2b7;
+}
+
+.filter-box {
+  text-align: center;
+}
+
+.filter-title {
+  font-size: 26px;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.filter-subtitle {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.filter-group-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  min-width: 180px;
+}
+
+.filter-group label {
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.filter-group select {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+}
+
+.btn-filter-aksi {
+  background-color: #059669;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(5, 150, 105, 0.2);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-filter-aksi:hover {
+  background-color: #047857;
+  transform: scale(1.02);
+}
+
+/* Blok Hasil Rekomendasi Filter */
+.hasil-filter-container {
+  margin-top: 40px;
+  border-top: 2px solid #cbd5e1;
+  padding-top: 30px;
+}
+
+.rekomendasi-title {
+  font-size: 18px;
+  color: #047857;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.rekomendasi-card-result {
+  display: flex;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+  border: 1.5px solid #059669;
+}
+
+.rekomendasi-img-box {
+  width: 200px;
+  height: 200px;
+  flex-shrink: 0;
+  background-color: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.rekomendasi-info {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.rekomendasi-info h4 {
+  font-size: 22px;
+  margin: 0;
+  color: #1e293b;
+}
+
+/* Kelas Utilitas Penyembunyi Elemen */
+.d-none {
+  display: none !important;
+}
+
+/* ================= DESAIN HALAMAN ABOUT US ================= */
+.about-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 5%;
+}
+
+.about-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.about-header h1 {
+  font-size: 32px;
+  color: #333333;
+  margin-bottom: 10px;
+}
+
+.about-header p {
+  color: #666666;
+  font-size: 16px;
+}
+
+/* Mengatur susunan 8 kartu (Desktop: 4 Kolom samping) */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 kolom sama rata */
+  gap: 30px; /* Jarak antar kartu */
+}
+
+/* Desain Kartu Individu */
+.member-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Efek bayangan halus */
+  border: 1px solid #e2e8f0;
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px 20px;
+  text-align: center;
+}
+
+/* Efek interaktif saat kartu diarahkan kursor mouse */
+.member-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  border-color: #c2e2b7; /* Berubah frame hijau sesuai warna navbarmu */
+}
+
+/* Lingkaran Foto */
+.image-wrapper {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%; /* Membuat foto jadi bulat sempurna */
+  overflow: hidden;
+  margin-bottom: 20px;
+  border: 3px solid #c2e2b7; /* Bingkai lingkaran hijau muda */
+}
+
+.member-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Mencegah foto gepeng/terdistorsi */
+}
+
+.member-info h3 {
+  font-size: 20px;
+  color: #333333;
+  margin: 0 0 5px 0;
+}
+
+/* Label Peran / Role */
+.member-role {
+  display: inline-block;
+  background-color: #e6f4ea; /* Hijau super muda untuk background badge */
+  color: #059669; /* Tulisan hijau tua aktif */
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  letter-spacing: 0.5px;
+}
+
+.member-desc {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* --- RESPONSIVITAS MOBILE (HP & TABLET) --- */
+@media (max-width: 1024px) {
+  /* Layar Tablet: Ubah jadi 2 kolom */
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  /* Laci Filter Dropdown menyesuaikan lebar HP */
+  .filter-group {
+    width: 100%;
+  }
+  /* Hasil rekomendasi filter diputar vertikal di HP */
+  .rekomendasi-card-result {
+    flex-direction: column;
+  }
+  .rekomendasi-img-box {
+    width: 100%;
+    height: 180px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Layar HP: Ubah kartu tim jadi 1 kolom memanjang ke bawah */
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .about-header h1 {
+    font-size: 26px;
+  }
+}

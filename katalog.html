@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Katalog styling</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header id="navbar-component" class="navbar"></header>
+
+    <!-- ================= MENU NAVIGASI LOKAL ================= -->
+    <div class="katalog-nav">
+      <a href="#seksi-filter" class="btn-subnav">Fitur Filter Pintar</a>
+      <a href="#kategori-warna" class="btn-subnav">Inspirasi Warna</a>
+      <a href="#kategori-baju" class="btn-subnav">Padu Padan Baju</a>
+    </div>
+
+    <hr class="separator" />
+
+    <main class="main-katalog">
+      <section id="seksi-filter" class="section-filter">
+        <div class="filter-box">
+          <h2 class="filter-title">Interactive Style Filter</h2>
+          <p class="filter-subtitle">
+            Pilih pakaian lama yang ada di lemarimu untuk melihat rekomendasi
+            padu padan instan!
+          </p>
+
+          <div class="filter-group-container">
+            <div class="filter-group">
+              <label for="filter-tipe">Tipe Pakaian</label>
+              <select id="filter-tipe">
+                <option value="semua">-- Pilih Tipe --</option>
+                <option value="sweater">Sweater</option>
+                <option value="kemeja">Kemeja</option>
+                <option value="kaos">Kaos Polos</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filter-warna">Palet Warna</label>
+              <select id="filter-warna">
+                <option value="semua">-- Pilih Warna --</option>
+                <option value="navy">Biru Tua (Navy)</option>
+                <option value="hijau">Hijau (Emerald)</option>
+                <option value="hitam">Hitam</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filter-bahan">Bahan Kain</label>
+              <select id="filter-bahan">
+                <option value="semua">-- Pilih Bahan --</option>
+                <option value="katun">Katun</option>
+                <option value="wool">Wool / Rajut</option>
+                <option value="linen">Linen</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="btn-proses-filter" class="btn-filter-aksi">
+            Automated Cross-Matching
+          </button>
+        </div>
+
+        <div id="hasil-rekomendasi" class="hasil-filter-container d-none">
+          <h3 class="rekomendasi-title">✨ Hasil Rekomendasi Gaya Untukmu:</h3>
+          <div class="rekomendasi-card-result">
+            <div id="rekomendasi-gambar" class="rekomendasi-img-box"></div>
+            <div class="rekomendasi-info">
+              <h4 id="rekomendasi-nama-baju">Nama Baju</h4>
+              <p>
+                <strong>Kombinasi Bawahan:</strong>
+                <span id="rekomendasi-bawahan">Loose Pants / Jeans</span>
+              </p>
+              <p>
+                <strong>Aksesoris Pendukung:</strong>
+                <span id="rekomendasi-aksesoris">Topi Beanie, Totebag</span>
+              </p>
+              <p class="card-desc" id="rekomendasi-teks-panduan">
+                Panduan gaya...
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="separator" />
+
+      <section id="kategori-warna" class="section-katalog">
+        <h2 class="section-title">Inspirasi Palet Warna</h2>
+        <p class="section-subtitle">
+          Pilih warna pakaian lamamu dan lihat kombinasi terbaiknya
+        </p>
+        <div class="grid-katalog">
+          <div class="card-katalog">
+            <div class="color-preview" style="background-color: #1d3557"></div>
+            <div class="card-body">
+              <h3>1. Biru Tua (Navy)</h3>
+              <p class="label-palette">Rekomendasi Palet:</p>
+              <div class="palette-badges">
+                <span
+                  class="badge"
+                  style="background-color: #d7ccc8; color: #333"
+                  >Cokelat Muda</span
+                >
+                <span
+                  class="badge"
+                  style="background-color: #2d6a4f; color: #fff"
+                  >Hijau Tua</span
+                >
+              </div>
+              <p class="card-desc">
+                Kombinasi ini memberikan kesan bumi (*earthy*) yang tenang namun
+                tetap terlihat profesional dan tegas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="kategori-baju" class="section-katalog">
+        <h2 class="section-title">Padu Padan Jenis Baju</h2>
+        <p class="section-subtitle">
+          Punya baju-baju ini di lemari? Jangan dibuang, coba padukan seperti
+          ini!
+        </p>
+        <div class="grid-katalog">
+          <div class="card-katalog">
+            <div class="image-preview">
+              <img
+                src="assets/sweater-combo.png"
+                alt="Kombinasi Sweater"
+                class="katalog-img"
+              />
+            </div>
+            <div class="card-body">
+              <h3>1. Sweater</h3>
+              <p class="label-palette">Kombinasi Terbaik:</p>
+              <ul class="combo-list">
+                <li>Loose Pants / Jeans</li>
+                <li>White Longsleeve Shirt (sebagai dalaman/layering)</li>
+              </ul>
+              <p class="card-desc">
+                Gaya *layering* dengan membiarkan kerah kemeja putih mengintip
+                keluar dari sweater akan membuat tampilan lamamu jadi super
+                modis!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer-component" class="footer"></footer>
+    <script src="component-loader.js"></script>
+    <script src="filter-logic.js"></script>
+  </body>
+</html>
