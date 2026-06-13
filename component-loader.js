@@ -93,3 +93,74 @@ function tandaiMenuAktif() {
     if (menuBeranda) menuBeranda.classList.add("active");
   }
 }
+
+// Fungsi Membuka Jendela Modal secara Otomatis mengisi data
+function bukaModal(namaWarna, hexUtama, arrayHexKombinasi, arrayNamaKombinasi) {
+  document.getElementById("modalTitle").innerText =
+    "Detail Palet: " + namaWarna;
+  document.getElementById("visualWarnaUtama").style.backgroundColor = hexUtama;
+
+  const containerList = document.getElementById("listKombinasiLengkap");
+  containerList.innerHTML = ""; // Bersihkan isi modal lama terlebih dahulu
+
+  // Looping render seluruh warna dari gambar kelompokmu
+  for (let i = 0; i < arrayHexKombinasi.length; i++) {
+    const itemHtml = `
+      <div class="modal-color-circle-item">
+        <div class="mini-circle" style="background-color: ${arrayHexKombinasi[i]}"></div>
+        <span>${arrayNamaKombinasi[i]}</span>
+      </div>
+    `;
+    containerList.innerHTML += itemHtml;
+  }
+
+  // Tampilkan jendela modal ke layar
+  document.getElementById("modalPalet").style.display = "flex";
+}
+
+// Fungsi menutup modal
+function tutupModal() {
+  document.getElementById("modalPalet").style.display = "none";
+}
+
+// Fungsi menutup modal ketika user klik sembarang area di luar kotak putih
+function tutupModalLuar(event) {
+  if (event.target.id === "modalPalet") {
+    tutupModal();
+  }
+}
+
+// Fungsi membuka modal detail kombinasi baju
+function bukaModalBaju(
+  nama,
+  imgSrc,
+  deskripsi,
+  atasan,
+  bawahan,
+  sepatu,
+  aksesori
+) {
+  document.getElementById("modalBajuTitle").innerText = "Panduan Gaya: " + nama;
+  document.getElementById("modalBajuImg").src = imgSrc;
+  document.getElementById("modalBajuDesc").innerText = deskripsi;
+
+  // Memasukkan rincian komponen fashion
+  document.getElementById("compAtasan").innerText = atasan;
+  document.getElementById("compBawahan").innerText = bawahan;
+  document.getElementById("compAlasKaki").innerText = sepatu;
+  document.getElementById("compAksesori").innerText = aksesori;
+
+  document.getElementById("modalBaju").style.display = "flex";
+}
+
+// Fungsi menutup modal baju
+function tutupModalBaju() {
+  document.getElementById("modalBaju").style.display = "none";
+}
+
+// Fungsi menutup modal baju saat klik area luar
+function tutupModalBajuLuar(event) {
+  if (event.target.id === "modalBaju") {
+    tutupModalBaju();
+  }
+}

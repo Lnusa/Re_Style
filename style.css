@@ -26,14 +26,21 @@
 }
 
 .logo-img {
-  height: 40px; /* Atur tinggi logo */
+  height: 38px; /* Atur tinggi logo */
 }
 
 .logo-text {
-  font-size: 24px;
-  font-weight: bold;
-  color: #000000;
+  font-family: "Outfit", sans-serif; /* Kembaran Avant Garde yang bersih dan geometris */
+  font-size: 26px;
+  font-weight: 800; /* Dibuat tebal agar karakternya makin kuat */
   letter-spacing: 1px;
+
+  /* TRIK GRADASI TEKS: Menggunakan background-clip */
+  background: linear-gradient(to left, #3ce74d, #18a56c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
 }
 
 .green-text {
@@ -47,10 +54,11 @@
 }
 
 .nav-item {
-  text-decoration: none;
-  color: #333333; /* Warna hitam/abu biasa */
+  font-family: "Montserrat", sans-serif; /* Kembaran Gotham yang kasual dan modern */
+  text-decoration: none !important; /* Memaksa garis bawah hilang */
+  color: #333333; /* Warna default di halaman biasa */
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600; /* Ketebalan font semi-bold */
   transition: color 0.3s;
 }
 
@@ -129,6 +137,29 @@
   }
 }
 
+/* --- STYLE KHUSUS HALAMAN BERANDA (BACKGROUND GELAP) --- */
+body.halaman-beranda {
+  background-color: #012929; /* Mengubah background utama beranda */
+}
+
+/* Menyesuaikan teks Hero di beranda agar kontras dan terbaca di latar gelap */
+body.halaman-beranda .hero-title {
+  color: #ffffff; /* Mengubah tulisan "TAMPIL MODIS TANPA NYAMPAH" menjadi putih */
+}
+
+body.halaman-beranda .hero-subtitle {
+  color: #cbd5e1; /* Mengubah sub-teks kecil menjadi abu-abu terang */
+}
+
+body.halaman-beranda .hero {
+  /* Mengurangi kepekatan linear-gradient putih bawaan agar menyatu dengan background gelap */
+  background: linear-gradient(rgba(1, 41, 41, 0.85), rgba(1, 41, 41, 0.95)),
+    url("assets/hero-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 /* ================= DESAIN HERO SECTION (TENGAH) ================= */
 .hero {
   /* Memakai linear-gradient transparan di atas gambar agar teks lebih terbaca */
@@ -157,7 +188,15 @@
 }
 
 .green-highlight {
-  color: #10b981;
+  background: linear-gradient(
+    to left,
+    #3ce74d,
+    #18a56c
+  ); /* Menggunakan background gradasi */
+  -webkit-background-clip: text; /* Memotong background mengikuti bentuk huruf */
+  -webkit-text-fill-color: transparent; /* Membuat warna teks asli transparan agar gradasi terlihat */
+  background-clip: text;
+  display: inline-block;
 }
 
 .hero-subtitle {
@@ -481,6 +520,200 @@
 /* Kelas Utilitas Penyembunyi Elemen */
 .d-none {
   display: none !important;
+}
+
+/* ================= STYLE MODAL WINDOW POP-UP PALET WARNA ================= */
+.modal-overlay {
+  display: none; /* Tersembunyi otomatis sebelum diklik */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); /* Efek gelap transparan */
+  backdrop-filter: blur(5px); /* Efek blur estetik pada background belakang */
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 650px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  animation: animasiMuncul 0.3s ease-out;
+}
+
+@keyframes animasiMuncul {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.btn-close-modal {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 30px;
+  font-weight: bold;
+  color: #64748b;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.btn-close-modal:hover {
+  color: #ef4444;
+}
+
+#modalTitle {
+  font-size: 24px;
+  color: #1e293b;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 10px;
+}
+
+.modal-body-layout {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.warna-utama-box {
+  text-align: center;
+  font-weight: bold;
+  color: #475569;
+  font-size: 14px;
+}
+
+.lingkaran-warna-besar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  box-shadow: inset 0 4px 6px rgba(0, 0, 0, 0.15), 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.warna-kombinasi-box {
+  flex-grow: 1;
+}
+
+.warna-kombinasi-box h3 {
+  font-size: 16px;
+  color: #334155;
+  margin-bottom: 15px;
+}
+
+.modal-grid-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Lingkaran kecil interaktif di dalam modal pop up */
+.modal-color-circle-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  padding: 6px 14px;
+  border-radius: 30px;
+  border: 1px solid #e2e8f0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.mini-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+}
+
+/* Responsif untuk Layar HP */
+@media (max-width: 600px) {
+  .modal-body-layout {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+/* Custom tambahan untuk modal spesifik baju agar lebih lebar */
+.modal-content.modal-baju-lebar {
+  max-width: 750px;
+}
+
+.baju-img-box-modal {
+  width: 250px;
+  height: 250px;
+  background-color: #f8fafc;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.baju-img-box-modal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10px;
+}
+
+.baju-detail-box-modal {
+  flex-grow: 1;
+}
+
+.modal-baju-text-desc {
+  font-size: 15px;
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  background-color: #f1f5f9;
+  padding: 12px;
+  border-radius: 8px;
+  border-left: 4px solid #059669;
+}
+
+.komponen-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.komponen-item {
+  font-size: 14px;
+  color: #1e293b;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.komponen-item strong {
+  color: #059669;
+  display: inline-block;
+  width: 160px;
+}
+
+/* Responsif Layar HP */
+@media (max-width: 650px) {
+  .baju-img-box-modal {
+    width: 100%;
+    height: 200px;
+  }
 }
 
 /* ================= DESAIN HALAMAN ABOUT US ================= */

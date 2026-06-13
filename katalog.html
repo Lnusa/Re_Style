@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Katalog styling</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <header id="navbar-component" class="navbar"></header>
@@ -93,32 +99,134 @@
         <p class="section-subtitle">
           Pilih warna pakaian lamamu dan lihat kombinasi terbaiknya
         </p>
+
         <div class="grid-katalog">
-          <div class="card-katalog">
-            <div class="color-preview" style="background-color: #1d3557"></div>
+          <div
+            class="card-katalog"
+            onclick="bukaModal('Navy', '#0a2273', ['#aeb1b6', '#ffffff', '#ffe4c4', '#1c1c1c', '#f5ebe0', '#7b1818'], ['Abu-abu', 'Putih', 'Krem', 'Hitam', 'Milk', 'Burgundy'])"
+          >
+            <div class="color-preview" style="background-color: #0a2273"></div>
             <div class="card-body">
               <h3>1. Biru Tua (Navy)</h3>
-              <p class="label-palette">Rekomendasi Palet:</p>
+              <p class="label-palette">Rekomendasi Utama:</p>
               <div class="palette-badges">
                 <span
                   class="badge"
-                  style="background-color: #d7ccc8; color: #333"
-                  >Cokelat Muda</span
+                  style="background-color: #aeb1b6; color: #111"
+                  >Abu-abu</span
                 >
                 <span
                   class="badge"
-                  style="background-color: #2d6a4f; color: #fff"
-                  >Hijau Tua</span
+                  style="background-color: #ffe4c4; color: #111"
+                  >Krem</span
                 >
               </div>
               <p class="card-desc">
-                Kombinasi ini memberikan kesan bumi (*earthy*) yang tenang namun
-                tetap terlihat profesional dan tegas.
+                Klik kartu untuk melihat semua 6 kombinasi warna pakaian.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="card-katalog"
+            onclick="bukaModal('Beige (Krem)', '#decfa7', ['#1c1c1c', '#464640', '#faf6ee', '#7d6b58'], ['Hitam', 'Olive', 'Putih Telur', 'Cokelat Kayu'])"
+          >
+            <div class="color-preview" style="background-color: #decfa7"></div>
+            <div class="card-body">
+              <h3>2. Beige (Krem)</h3>
+              <p class="label-palette">Rekomendasi Utama:</p>
+              <div class="palette-badges">
+                <span
+                  class="badge"
+                  style="background-color: #1c1c1c; color: #fff"
+                  >Hitam</span
+                >
+                <span
+                  class="badge"
+                  style="background-color: #7d6b58; color: #fff"
+                  >Cokelat</span
+                >
+              </div>
+              <p class="card-desc">
+                Klik kartu untuk melihat semua 4 kombinasi warna pakaian.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="card-katalog"
+            onclick="bukaModal('Cokelat (Brown)', '#3b2a26', ['#faf6ee', '#f1b3cf', '#decfa7', '#581825', '#aeb1b6', '#87aedb', '#1c1c1c', '#7d8758'], ['Milk', 'Pink', 'Beige', 'Burgundy', 'Abu-abu', 'Biru Muda', 'Hitam', 'Olive'])"
+          >
+            <div class="color-preview" style="background-color: #3b2a26"></div>
+            <div class="card-body">
+              <h3>3. Cokelat (Brown)</h3>
+              <p class="label-palette">Rekomendasi Utama:</p>
+              <div class="palette-badges">
+                <span
+                  class="badge"
+                  style="background-color: #f1b3cf; color: #111"
+                  >Pink</span
+                >
+                <span
+                  class="badge"
+                  style="background-color: #7d8758; color: #fff"
+                  >Olive</span
+                >
+              </div>
+              <p class="card-desc">
+                Klik kartu untuk melihat semua 8 kombinasi warna pakaian.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="card-katalog"
+            onclick="bukaModal('Kuning Pastel', '#f9e5b9', ['#cbd5d5', '#0a2273', '#f4f5fa', '#3b2a26', '#344966'], ['Mint Soft', 'Navy', 'Putih', 'Cokelat Tua', 'Steel Blue'])"
+          >
+            <div class="color-preview" style="background-color: #f9e5b9"></div>
+            <div class="card-body">
+              <h3>4. Kuning Pastel</h3>
+              <p class="label-palette">Rekomendasi Utama:</p>
+              <div class="palette-badges">
+                <span
+                  class="badge"
+                  style="background-color: #cbd5d5; color: #111"
+                  >Mint</span
+                >
+                <span
+                  class="badge"
+                  style="background-color: #0a2273; color: #fff"
+                  >Navy</span
+                >
+              </div>
+              <p class="card-desc">
+                Klik kartu untuk melihat semua 5 kombinasi warna pakaian.
               </p>
             </div>
           </div>
         </div>
       </section>
+
+      <div
+        id="modalPalet"
+        class="modal-overlay"
+        onclick="tutupModalLuar(event)"
+      >
+        <div class="modal-content">
+          <span class="btn-close-modal" onclick="tutupModal()">&times;</span>
+          <h2 id="modalTitle">Nama Warna</h2>
+          <div class="modal-body-layout">
+            <div class="warna-utama-box">
+              <div id="visualWarnaUtama" class="lingkaran-warna-besar"></div>
+              <p>Warna Dasar Pakaianmu</p>
+            </div>
+            <div class="warna-kombinasi-box">
+              <h3>Semua Palet Kombinasi yang Cocok:</h3>
+              <div id="listKombinasiLengkap" class="modal-grid-badges"></div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <section id="kategori-baju" class="section-katalog">
         <h2 class="section-title">Padu Padan Jenis Baju</h2>
@@ -126,8 +234,12 @@
           Punya baju-baju ini di lemari? Jangan dibuang, coba padukan seperti
           ini!
         </p>
+
         <div class="grid-katalog">
-          <div class="card-katalog">
+          <div
+            class="card-katalog"
+            onclick="bukaModalBaju('Sweater', 'assets/sweater-combo.png', 'Gaya layering dengan membiarkan kerah kemeja putih mengintip keluar dari sweater akan membuat tampilan lamamu jadi super modis!', 'Kemeja Putih (Dalaman)', 'Loose Pants / Jeans', 'Sneakers Putih', 'Tote Bag / Jam Tangan')"
+          >
             <div class="image-preview">
               <img
                 src="assets/sweater-combo.png"
@@ -137,20 +249,161 @@
             </div>
             <div class="card-body">
               <h3>1. Sweater</h3>
-              <p class="label-palette">Kombinasi Terbaik:</p>
+              <p class="label-palette">Kombinasi Utama:</p>
               <ul class="combo-list">
                 <li>Loose Pants / Jeans</li>
-                <li>White Longsleeve Shirt (sebagai dalaman/layering)</li>
+                <li>White Longsleeve Shirt</li>
               </ul>
               <p class="card-desc">
-                Gaya *layering* dengan membiarkan kerah kemeja putih mengintip
-                keluar dari sweater akan membuat tampilan lamamu jadi super
-                modis!
+                Klik kartu untuk melihat detail lengkap paduan celana &
+                aksesori.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="card-katalog"
+            onclick="bukaModalBaju('Kemeja (Shirt)', 'assets/kemeja-combo.png', 'Kemeja bisa dijadikan outer (luaran) yang santai atau dikancing rapi untuk kesan semi-formal yang bersih.', 'Kaos Polos (Hitam/Putih)', 'Chino Pants / Cargo Pants', 'Sepatu Loafers / Casual Sneakers', 'Kacamata Hitam / Sling Bag')"
+          >
+            <div class="image-preview">
+              <img
+                src="assets/kemeja-combo.png"
+                alt="Kombinasi Kemeja"
+                class="katalog-img"
+              />
+            </div>
+            <div class="card-body">
+              <h3>2. Kemeja</h3>
+              <p class="label-palette">Kombinasi Utama:</p>
+              <ul class="combo-list">
+                <li>Kaos Polos & Chino Pants</li>
+                <li>Cargo Pants</li>
+              </ul>
+              <p class="card-desc">
+                Klik kartu untuk melihat detail lengkap paduan celana &
+                aksesori.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="card-katalog"
+            onclick="bukaModalBaju('Denim Jacket', 'assets/denim-combo.png', 'Jaket denim tidak pernah salah untuk gaya kasual tangguh. Cocok dikombinasikan dengan warna kontras di dalamnya.', 'Hoodie atau Kaos Hitam', 'Black Slim-fit Jeans / Cargo', 'Sepatu Boots / High Sneakers', 'Topi Beanie / Jam Tangan Sporty')"
+          >
+            <div class="image-preview">
+              <img
+                src="assets/denim-combo.png"
+                alt="Kombinasi Denim Jacket"
+                class="katalog-img"
+              />
+            </div>
+            <div class="card-body">
+              <h3>3. Denim Jacket</h3>
+              <p class="label-palette">Kombinasi Utama:</p>
+              <ul class="combo-list">
+                <li>Hoodie / Kaos Hitam</li>
+                <li>Black Slim-fit Jeans</li>
+              </ul>
+              <p class="card-desc">
+                Klik kartu untuk melihat detail lengkap paduan celana &
+                aksesori.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="card-katalog"
+            onclick="bukaModalBaju('Kaos (T-Shirt)', 'assets/kaos-combo.png', 'Kaos lamamu bisa terlihat berkelas dengan teknik tuck-in (dimasukkan ke celana) atau dipadukan dengan celana bertekstur.', 'Tidak ada (Dalaman basic)', 'Ankle Pants / Denim Shorts', 'Sandals Aesthetic / Slip-on', 'Kalung Rantai Tipis / Bucket Hat')"
+          >
+            <div class="image-preview">
+              <img
+                src="assets/kaos-combo.png"
+                alt="Kombinasi Kaos"
+                class="katalog-img"
+              />
+            </div>
+            <div class="card-body">
+              <h3>4. Kaos (T-Shirt)</h3>
+              <p class="label-palette">Kombinasi Utama:</p>
+              <ul class="combo-list">
+                <li>Ankle Pants</li>
+                <li>Aksesori Minimalis</li>
+              </ul>
+              <p class="card-desc">
+                Klik kartu untuk melihat detail lengkap paduan celana &
+                aksesori.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="card-katalog"
+            onclick="bukaModalBaju('Hoodie', 'assets/hoodie-combo.png', 'Gaya streetwear yang sangat nyaman. Sempurna untuk aktivitas santai sehari-hari atau saat cuaca dingin.', 'Tidak ada (Outerwear utama)', 'Sweatpants / Baggy Jeans', 'Running Sneakers / Chunky Shoes', 'Cap (Topi Bisbol) / Backpack')"
+          >
+            <div class="image-preview">
+              <img
+                src="assets/hoodie-combo.png"
+                alt="Kombinasi Hoodie"
+                class="katalog-img"
+              />
+            </div>
+            <div class="card-body">
+              <h3>5. Hoodie</h3>
+              <p class="label-palette">Kombinasi Utama:</p>
+              <ul class="combo-list">
+                <li>Sweatpants / Baggy Jeans</li>
+                <li>Sneakers</li>
+              </ul>
+              <p class="card-desc">
+                Klik kartu untuk melihat detail lengkap paduan celana &
+                aksesori.
               </p>
             </div>
           </div>
         </div>
       </section>
+
+      <div
+        id="modalBaju"
+        class="modal-overlay"
+        onclick="tutupModalBajuLuar(event)"
+      >
+        <div class="modal-content modal-baju-lebar">
+          <span class="btn-close-modal" onclick="tutupModalBaju()"
+            >&times;</span
+          >
+          <h2 id="modalBajuTitle">Nama Baju</h2>
+          <div class="modal-body-layout">
+            <div class="baju-img-box-modal">
+              <img id="modalBajuImg" src="" alt="Preview Kombinasi" />
+            </div>
+            <div class="baju-detail-box-modal">
+              <p id="modalBajuDesc" class="modal-baju-text-desc">
+                Deskripsi panduan gaya baju...
+              </p>
+
+              <div class="komponen-breakdown">
+                <div class="komponen-item">
+                  <strong>Atasan/Layering:</strong>
+                  <span id="compAtasan">-</span>
+                </div>
+                <div class="komponen-item">
+                  <strong>Bawahan (Celana):</strong>
+                  <span id="compBawahan">-</span>
+                </div>
+                <div class="komponen-item">
+                  <strong>Alas Kaki (Sepatu):</strong>
+                  <span id="compAlasKaki">-</span>
+                </div>
+                <div class="komponen-item">
+                  <strong>Aksesori Pendukung:</strong>
+                  <span id="compAksesori">-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </main>
 
     <footer id="footer-component" class="footer"></footer>
